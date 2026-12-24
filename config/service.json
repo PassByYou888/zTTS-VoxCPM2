@@ -1,0 +1,43 @@
+{
+  "app": "TTS",
+  "endpoint": "ipc:tts",
+  "data_root": "",
+  "out_dir": "${TTS_LAB_ROOT}/out",
+  "log_dir": "${TTS_LAB_ROOT}/logs",
+  "default_engine": "voxcpm2",
+  "max_text_chars": 2000,
+  "worker_start_timeout_s": 240,
+  "worker_call_timeout_s": 300,
+  "engines": {
+    "voxcpm2": {
+      "title": "VoxCPM2 (OpenBMB, tokenizer-free end-to-end TTS)",
+      "upstream": "https://github.com/OpenBMB/VoxCPM",
+      "license": "Apache-2.0",
+      "adapter": "voxcpm",
+      "enabled": true,
+      "python": "${TTS_LAB_ROOT}/envs/voxcpm/Scripts/python.exe",
+      "repo_dir": "${TTS_LAB_ROOT}/repos/VoxCPM",
+      "model_dir": "${TTS_LAB_ROOT}/models/voxcpm2",
+      "required_files": [
+        "model.safetensors",
+        "audiovae.pth",
+        "config.json",
+        "tokenizer.json"
+      ],
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "notes": "Standalone deployment passed service selftest and LingoFuse integration test (2026-12-22)",
+      "device": "cuda",
+      "default_voice": "default",
+      "voices": [
+        {
+          "id": "default",
+          "name": "Default voice"
+        }
+      ],
+      "call_timeout_s": 600
+    }
+  }
+}

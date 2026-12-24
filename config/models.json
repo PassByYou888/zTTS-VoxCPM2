@@ -1,0 +1,195 @@
+{
+  "schema": 1,
+  "description": "zTTS-VoxCPM2 model manifest: destinations are relative to TTS_LAB_ROOT (usually models/<name>), with self-hosted per-engine ModelScope repositories by default, upstream ModelScope and hf-mirror fallbacks, plus byte size and SHA-256 for every file. The \"models\" list is the default runtime model set; \"optional_models\" lists selectable variant weights that are not downloaded unless requested by name or with --include-optional. Model weights are not stored in Git; download them with scripts/download_all_tts_models.py or scripts/download_models.py. Single-engine extraction profile: only model groups whose used_by list contains 'voxcpm2' are present.",
+  "default_source": "modelscope",
+  "sources": {
+    "modelscope": {
+      "label": "Self-hosted ModelScope repositories (default)",
+      "url": "https://www.modelscope.cn/models/{repo}/resolve/{revision}/{path}"
+    },
+    "upstream": {
+      "label": "Upstream ModelScope repositories",
+      "url": "https://www.modelscope.cn/models/{repo}/resolve/{revision}/{path}"
+    },
+    "hf": {
+      "label": "hf-mirror.com mirror",
+      "url": "https://hf-mirror.com/{repo}/resolve/{revision}/{path}"
+    }
+  },
+  "models_root": "models",
+  "models": [
+    {
+      "name": "voxcpm2",
+      "title": "VoxCPM2（OpenBMB）",
+      "license": "Apache-2.0",
+      "license_note": "",
+      "used_by": [
+        "voxcpm2"
+      ],
+      "runtime_required": false,
+      "dest": "models/voxcpm2",
+      "sources": {
+        "modelscope": {
+          "repo": "PassByYou888/tts-lf-voxcpm2",
+          "revision": "master",
+          "prefix": ""
+        },
+        "hf": {
+          "repo": "OpenBMB/VoxCPM2",
+          "revision": "main"
+        },
+        "upstream": {
+          "repo": "OpenBMB/VoxCPM2",
+          "revision": "master"
+        }
+      },
+      "files": [
+        {
+          "path": "audiovae.pth",
+          "size": 376951122,
+          "sha256": "94b5d51e107e0507d4acc976cfdadb64edd6fd06d1f751dadbf2fd1594274bf1"
+        },
+        {
+          "path": "config.json",
+          "size": 4336,
+          "sha256": "405f0dcd92f7feba6011ed4eac5c8d4f74cba9712f07fd5cfa3063bbdd95402c"
+        },
+        {
+          "path": "model.safetensors",
+          "size": 4580080592,
+          "sha256": "f7f964cfa9da23653baec6e6f7750719977ad944ed9f95fe52fe3a620506891d"
+        },
+        {
+          "path": "special_tokens_map.json",
+          "size": 1632,
+          "sha256": "068594063e37662c02b21acf42ebb334ef6a74fb810e68a2368f88f08351de76"
+        },
+        {
+          "path": "tokenization_voxcpm2.py",
+          "size": 2895,
+          "sha256": "84489ea32b6ee0cae22ed5480cacb6df85c46624c3119be9a2021c3649a12729"
+        },
+        {
+          "path": "tokenizer.json",
+          "size": 3676772,
+          "sha256": "f8984687e4a92a3503d521396d454b7d68e9fdaab2a0288eb3536c7c1aa4bc20"
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size": 5059,
+          "sha256": "e78a3ebb48a0b9437efd1823b6b726c823da89e49dd8bcc90c02419d9baa772b"
+        }
+      ]
+    }
+  ],
+  "optional_models": [
+    {
+      "name": "voxcpm-0.5b",
+      "title": "VoxCPM-0.5B (OpenBMB)",
+      "license": "Apache-2.0",
+      "license_note": "",
+      "used_by": [
+        "voxcpm2"
+      ],
+      "runtime_required": false,
+      "dest": "models/voxcpm-0.5b",
+      "sources": {
+        "modelscope": {
+          "repo": "PassByYou888/tts-lf-voxcpm2",
+          "revision": "master",
+          "prefix": "voxcpm-0.5b"
+        },
+        "hf": {
+          "repo": "OpenBMB/VoxCPM-0.5B",
+          "revision": "main"
+        },
+        "upstream": {
+          "repo": "OpenBMB/VoxCPM-0.5B",
+          "revision": "master"
+        }
+      },
+      "files": [
+        {
+          "path": "audiovae.pth",
+          "size": 301494192,
+          "sha256": "5b93f34c771281679b0ff93be3d1c1681eb1f301c3892e701db8f10a725b20a9"
+        },
+        {
+          "path": "config.json",
+          "size": 2602,
+          "sha256": "3e4c4501e1b712e18f302b69944c6b82cf374098ad0e1a991506e55416dbc947"
+        },
+        {
+          "path": "pytorch_model.bin",
+          "size": 1304698606,
+          "sha256": "62cee3da3fa803a7eb7a8fa47318ab9a6d88abe17b9d51062852f6ac86b52e3a"
+        },
+        {
+          "path": "special_tokens_map.json",
+          "size": 1632,
+          "sha256": "068594063e37662c02b21acf42ebb334ef6a74fb810e68a2368f88f08351de76"
+        },
+        {
+          "path": "tokenizer.json",
+          "size": 3676778,
+          "sha256": "63443666e076f48a575030d4861e5bdbf64b71632b48e75d4e867c46dd980aa5"
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size": 4952,
+          "sha256": "466575c55f0cf49530666c2e46ed14f26237dbd227ba7f4bb3bbec93df90edfc"
+        }
+      ]
+    },
+    {
+      "name": "voxcpm1.5",
+      "title": "VoxCPM 1.5 weights (optional variant)",
+      "license": "Apache-2.0",
+      "license_note": "Upstream: OpenBMB/VoxCPM1.5 (Apache-2.0). Optional variant, not enabled by default.",
+      "used_by": [
+        "voxcpm2"
+      ],
+      "runtime_required": false,
+      "dest": "models/voxcpm1.5",
+      "sources": {
+        "modelscope": {
+          "repo": "PassByYou888/tts-lf-voxcpm2",
+          "revision": "master",
+          "prefix": "voxcpm1.5"
+        }
+      },
+      "files": [
+        {
+          "path": "audiovae.pth",
+          "size": 346023712,
+          "sha256": "8160987a7f10acd4c49b72a9a3e974c0b5c1c786538cd4bcaac5f2df388c0f14"
+        },
+        {
+          "path": "config.json",
+          "size": 2831,
+          "sha256": "2459071497a422bf25fb0f47ff8bd30181dbf62ef7903b293bcff59a615eda26"
+        },
+        {
+          "path": "model.safetensors",
+          "size": 1603516600,
+          "sha256": "7e97ee2cd2ca891662f7da368921df08368a616410afe67461253e4dcd3823cc"
+        },
+        {
+          "path": "special_tokens_map.json",
+          "size": 1632,
+          "sha256": "068594063e37662c02b21acf42ebb334ef6a74fb810e68a2368f88f08351de76"
+        },
+        {
+          "path": "tokenizer.json",
+          "size": 3676778,
+          "sha256": "63443666e076f48a575030d4861e5bdbf64b71632b48e75d4e867c46dd980aa5"
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size": 4952,
+          "sha256": "466575c55f0cf49530666c2e46ed14f26237dbd227ba7f4bb3bbec93df90edfc"
+        }
+      ]
+    }
+  ]
+}
