@@ -1,0 +1,43 @@
+# zTTS-VoxCPM2 - LLM/agent digest
+
+Purpose: standalone single-backend TTS project for VoxCPM2 (OpenBMB, tokenizer-free end-to-end TTS) (Apache-2.0) using a LingoFuse service (App TTS, endpoint ipc:tts), a Pascal client and a 10-check Pascal CLI demo. Split out of the multi-engine TTS-LF bundle; TTS-LF itself is unchanged.
+
+Primary files:
+- tts_lf_service.py: service entry (--info, --engines, --selftest --engine voxcpm2, resident server).
+- src/ttslf/: config.py, engine.py, lfbridge.py, proto.py, workers/voxcpm.py, workers/worker_main.py.
+- engines/VoxCPM/: vendored upstream source (Apache-2.0, 82 files).
+- config/models.json: 3 groups; runtime 7 files about 4.6 GB from ModelScope PassByYou888/tts-lf-voxcpm2 (sizes + SHA256).
+- config/service.json: single engine "voxcpm2"; data root via TTS_LAB_ROOT or <repo>/data; device=cuda.
+- requirements/engine-voxcpm2-py311.txt: pinned worker packages (110 pins); torch==2.6.0 and torchaudio==2.6.0 installed separately (cu124 index).
+- download_models.py / scripts/download_models.py: stdlib model downloader (--check, --hash, --dest, --force).
+- scripts/build_pascal_demo.ps1: FPC 3.2.2 build for the Pascal demo; scripts/fetch_runtime.ps1 copies the 4 LingoFuse DLLs into deploy/.
+- clients/pascal/: TTS.*.pas client library + LingoFuse Pascal bindings.
+- demos/pascal/_1520_ZTTS_VoxCPM2_CLI/ztTTS_VoxCPM2_demo_cli.lpr: 10-check CLI demo.
+- docs/: API.md, BUILD_AND_RUN.md, DEPENDENCIES.md, MODELS.md, DEMOS.md.
+- source-data/demo/: real-run result JSON, run log, selftest JSON, WAV.
+
+Quick commands:
+1. Set TTS_LAB_ROOT=<repo>\data (or an existing data root with models and the worker venv).
+2. python scripts\download_models.py --hash
+3. Create %TTS_LAB_ROOT%\envs\voxcpm (Python 3.11); install torch 2.6.0 + torchaudio 2.6.0 (cu124); pip install -r requirements/engine-voxcpm2-py311.txt
+4. python -X utf8 tts_lf_service.py --selftest --engine voxcpm2
+5. powershell -File scripts\fetch_runtime.ps1 -Source <lingofuse-root>\Binary
+6. powershell -File scripts\build_pascal_demo.ps1
+7. demos\pascal\Binary\_1520_ZTTS_VoxCPM2_CLI.exe --auto   (with TTS_LF_PYTHON=<python.exe>)
+
+Verified facts (Windows x64, GPU worker):
+- FPC 3.2.2 x64 compile: exit 0.
+- Service selftest: ok=true, 48000 Hz mono WAV.
+- Pascal demo --auto: 10/10 PASS, exit 0.
+- Model check: 7/7 runtime files present with matching size (see source-data/check_models.log).
+
+Boundaries:
+- Only Windows x64 tested; only the voxcpm2 backend; no WebUI/file-batch/GUI; no weights or DLLs in Git.
+
+- Own code: Apache-2.0. Engine: Apache-2.0. LingoFuse: MIT.
+- Derived from TTS-LF 0.1.0 single-backend subset.
+
+Related:
+- ModelScope: https://www.modelscope.cn/models/PassByYou888/tts-lf-voxcpm2
+- Upstream: https://github.com/OpenBMB/VoxCPM
+- Repo: https://github.com/PassByYou888/zTTS-VoxCPM2 (mirror: https://gitee.com/passbyyou888/zTTS-VoxCPM2)
