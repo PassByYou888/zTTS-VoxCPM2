@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "data": {
+    "sample_rate": 48000,
+    "duration_s": 5.28,
+    "channels": 1,
+    "synth_s": 41.216,
+    "rtf": 7.806,
+    "audio_path": "out\\tts_voxcpm2_20261224_235656_001.wav",
+    "file_bytes": 506924,
+    "engine": "voxcpm2",
+    "voice": "default",
+    "speed": 1.0,
+    "text_chars": 60,
+    "wall_ms": 118732.1
+  }
+}

@@ -1,0 +1,13 @@
+demo exe dir: <repo>\demos\pascal\Binary
+service config: python=<python> script=<repo>\tts_lf_service.py
+service search: script found: <repo>\tts_lf_service.py | python from TTS_LF_PYTHON: <python>
+[PASS] service_ready - TTS service ready: zTTS-VoxCPM2 0.1.0  app=TTS  default=voxcpm2  engines=1  ready=0  synth=0  fail=0
+[PASS] client_connect - endpoint=ipc:tts
+[PASS] info - zTTS-VoxCPM2 0.1.0  app=TTS  default=voxcpm2  engines=1  ready=0  synth=0  fail=0
+[PASS] list_engines - count=1 default=voxcpm2 voxcpm2=stopped
+[PASS] list_voices_voxcpm2 - count=1 default=default
+[PASS] synth_voxcpm2 - [voxcpm2 voice=default] out\pascal_voxcpm2_demo.wav  7.20s @48000Hz  synth=44.20s rtf=6.14  file=691244B
+[PASS] error_unknown_engine - code=UNKNOWN_ENGINE msg=unknown engine 'no_such_engine' (known: voxcpm2)
+[PASS] error_empty_text - code=TEXT_EMPTY msg=params.text must be a non-empty string
+[PASS] workers_ready - voxcpm2=ready ready_total=1
+[PASS] service_stopped - service stopped
