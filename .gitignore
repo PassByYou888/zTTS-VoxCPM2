@@ -1,0 +1,47 @@
+# zTTS-VoxCPM2 — ignored paths
+# ---- runtime / generated ----
+/logs/
+/out/
+/Temp/
+/Binary/
+demos/pascal/Binary/
+*.dcu
+*.exe
+*.o
+*.ppu
+*.log
+__pycache__/
+*.pyc
+.pytest_cache/
+# ---- deployed binaries (LingoFuse runtime DLLs: copy with scripts/fetch_runtime.ps1 or from X:\LingoFuse\Binary) ----
+deploy/*.dll
+# ---- partial downloads ----
+*.part
+*.parts/
+# ---- model weights never live in the source repo (downloaded by scripts/download_models.py) ----
+/models/
+*.safetensors
+*.pth
+*.ckpt
+*.onnx
+*.bin
+*.msgpack
+*.h5
+*.tar.bz2
+# ---- local env / IDE ----
+.env
+.venv/
+*.local.json
+.idea/
+.vscode/
+*.bak
+_result.json
+*_result.json
+tts_service_std*.log
+# ---- keep verification evidence under source-data even though it is .log / _result.json ----
+!source-data/demo/*.log
+!source-data/demo/*_result.json
+!source-data/download_test.log
+!source-data/delphi_compile/*.log
+# ---- vendor upstream doc with wide markdown tables; excluded so repo docs pass Z layout check (Python code tracked) ----
+vendor/lingofuse/Bridge_User_Guide.md
