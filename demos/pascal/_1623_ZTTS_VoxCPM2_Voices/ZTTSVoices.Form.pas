@@ -12,7 +12,7 @@ interface
 uses
   SysUtils, Classes, Controls, Forms, StdCtrls, ExtCtrls, ComCtrls, Graphics, Dialogs,
   Z.Core, Z.PascalStrings, Z.UPascalStrings,
-  TTS.Types, TTS.Client, TTS.Service.Manager, TTSDemo.Kit, TTSGui.Core;
+  TTS.Types, TTS.Client, TTS.Service.Manager, TTSDemo.Kit, TTSGui.Core, TTSGui.Theme;
 
 var
   GDemoExitCode: Integer = 1;
@@ -20,6 +20,7 @@ var
 type
   TZTTSVoicesForm = class(TForm)
     PnlHeader: TPanel;
+    PaintBoxHeader: TPaintBox;
     LblTitle: TLabel;
     LblBadge: TLabel;
     LblPurpose: TLabel;
@@ -77,6 +78,7 @@ type
     procedure BtnPreviewClick(Sender: TObject);
     procedure BtnPlayClick(Sender: TObject);
     procedure BtnFolderClick(Sender: TObject);
+    procedure PaintBoxHeaderPaint(Sender: TObject);
     private
     procedure FillVoicesFrom(C: TTTSClient);
     procedure UpdateDetail;
@@ -98,7 +100,7 @@ implementation
 
 const
   CEngineId = 'voxcpm2';
-  CEngineTitle = 'VoxCPM2 (OpenBMB, tokenizer-free end-to-end TTS)';
+  CEngineTitle = 'VoxCPM2';
   CRepoName = 'zTTS-VoxCPM2';
   CEngineShort = 'VoxCPM2';
 
@@ -140,7 +142,7 @@ procedure TZTTSVoicesForm.FormDestroy(Sender: TObject);
 begin
   if FWorker <> nil then FreeAndNil(FWorker);
   if FVoiceIds <> nil then FreeAndNil(FVoiceIds);
-  if FManager <> nil then
+  if (FManager <> nil) and (GetEnvironmentVariable('TTSGUI_KEEP_SERVICE') <> '1') then
     begin
       DisposeObject(FManager);
       FManager := nil;
@@ -159,7 +161,7 @@ end;
 procedure TZTTSVoicesForm.SetStatus(const S: string; AOk: Boolean);
 begin
   LblStatus.Caption := S;
-  if AOk then LblStatus.Font.Color := clGreen else LblStatus.Font.Color := clRed;
+  if AOk then LblStatus.Font.Color := 4891414 else LblStatus.Font.Color := 2500316;
   AddLog(S);
 end;
 
@@ -237,7 +239,7 @@ var
   C: TTTSClient;
 begin
   LblStatus.Caption := '正在查找或启动 ' + CRepoName + ' 服务...';
-  LblStatus.Font.Color := clNavy;
+  LblStatus.Font.Color := 16381425;
   if not TTSEnsureService(GuiExeDir, FEndpoint, FManager, FServiceMsg) then
     begin
       FServiceReady := False;
@@ -514,9 +516,9 @@ begin
   if FLastPath = '' then
     SetStatus('还没有可播放的试听 WAV。', False)
   else if PlayWav(FLastPath) then
-    AddLog('playing ' + FLastPath)
+    AddLog('playing ' + ExtractFileName(FLastPath))
   else
-    SetStatus('播放失败：' + FLastPath, False);
+    SetStatus('播放失败：' + ExtractFileName(FLastPath), False);
 end;
 
 procedure TZTTSVoicesForm.BtnFolderClick(Sender: TObject);
@@ -527,6 +529,12 @@ begin
     OpenFolder(string(FInfo.OutDir.Text))
   else
     OpenFolder(GuiExeDir);
+end;
+
+
+procedure TZTTSVoicesForm.PaintBoxHeaderPaint(Sender: TObject);
+begin
+  PaintTSHeader(PaintBoxHeader, C32(17, 24, 39), C32(30, 41, 59), C32(212, 175, 55), 3);
 end;
 
 end.

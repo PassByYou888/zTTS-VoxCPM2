@@ -30,19 +30,23 @@ powershell -ExecutionPolicy Bypass -File scripts\build_pascal_demo.ps1
 
 The `.lpi` project file is generated and kept in sync by `pmmake` from `demos\pascal\pmmake.pms`.
 
-## Lazarus GUI demos (5)
-Besides the CLI self-test, this repository ships five standalone Lazarus / FPC (LCL) desktop GUI demos following the standard Z Windows UI process:
-- Every form is a real `.lfm` design file paired with a `.pas` unit that contains only event handlers and business logic; standard LCL controls are never batch-created in code.
-- Body text is >= 12pt and each window states its purpose and click path at the top.
-- All five programs share `demos\pascal\common\TTSGui.Core.pas` (service manager / synthesis wrapper) and talk to the single `voxcpm2` engine through the same LingoFuse `ipc:tts` protocol.
-- Sources and Lazarus projects live under `demos\pascal\_<id>_...\`; executables are built into `demos\pascal\Binary\` and need the four LingoFuse native DLLs beside them.
-- Each program supports `--auto` (run automatically and write `_result.json` / `_run.log`) and `--shot` (capture the window to `_screen.png` in the project folder).
+## Lazarus + FPC native GUI demos (8, distinct showcase themes)
 
-- **1620 `_1620_ZTTS_VoxCPM2_Studio`** — Purpose: Single-sentence voice workbench: type text, choose a voice, drag the speed slider, then synthesize, play the WAV, or open the output folder. Click path: type/keep sample text -> pick voice and speed -> [Synthesize & Play] -> [Play] / [Open Folder] Auto mode: synthesizes the sample text through the same flow and writes result, log and screenshot
-- **1621 `_1621_ZTTS_VoxCPM2_Presets`** — Purpose: Six built-in dubbing scenes (Product Launch, Tech News, Bedtime Story, Short Video Hook, Customer Greeting, Teaching Snippet); switching a scene fills editable copy and generates in one click. Click path: pick a scene on the left -> pick voice and speed -> edit copy on the right -> [Generate Local Dub] -> [Play Last Result] / [Open Output Folder] Auto mode: selects the first preset and generates it
-- **1622 `_1622_ZTTS_VoxCPM2_Batch`** — Purpose: Multi-line batch synthesis: each line becomes its own WAV; queue and log update live on the right. Click path: one line per item on the left -> pick voice and speed -> [Start Batch Synthesis] -> watch queue/log -> [Play Last] / [Open Output Folder] Auto mode: runs the built-in sample queue
-- **1623 `_1623_ZTTS_VoxCPM2_Voices`** — Purpose: Lists all voices exposed by the engine (default marked) and previews each voice with details. Click path: pick a voice on the left -> edit sample text on the right -> [Preview Selected Voice] -> [Play Last Preview] / [Open Output Folder] Auto mode: previews the default voice once
-- **1624 `_1624_ZTTS_VoxCPM2_Diag`** — Purpose: Eight end-to-end checks against the repository LingoFuse service (service_ready, client_connect, ping, tts_info, engine_present, list_voices, synth_roundtrip, engine_ready). Click path: [Run All Checks] -> review PASS/FAIL on the left -> service info on the right -> optional [Ping Service] Auto mode: runs all 8 checks and writes result, log and screenshot
+Besides the CLI self-test, this repository ships eight standalone Lazarus / FPC (LCL) desktop GUI demos built around the **VoxCPM2 Cinema** theme.
+
+- All eight share one LingoFuse `TTS` / `ipc:tts` endpoint, `TTSGui.Core.pas`, and the same `.lfm` + `.pas` development route, while each has its own palette, gradient header artwork, layout and workflow: 5 core workbenches (Studio / Presets / Batch / Voices / Diag) plus 3 showcase roles for this repository (Story, Teleprompter, ScriptMaker).
+- Every form is a complete `.lfm` design file paired with a `.pas` unit holding only event handlers and business logic; `.lfm` and `.pas` are text-edited, then compiled, run, screenshotted and refined without an IDE designer and without batch-creating standard controls at runtime.
+- Body text is >= 12pt; each window states brand, purpose and click path at the top; user-visible paths show file names only.
+- Sources and Lazarus projects live under `demos\pascal\_<id>_...\`; executables are built into `demos\pascal\Binary\`. Each supports `--auto` (writes `_result.json` / `_run.log`) and `--shot` (`_screen.png`).
+
+- **`_1620_ZTTS_VoxCPM2_Studio`** — Cinema Narration Desk / 电影旁白台: Single-sentence voice workbench Click path: edit text -> pick voice/speed -> [Synthesize & Play] -> [Play] / [Open Folder]. Auto: --auto synthesizes the first sample and writes result/log/screenshot.
+- **`_1621_ZTTS_VoxCPM2_Presets`** — Trailer Cards / 预告片场景卡: Scene preset deck Click path: pick preset -> edit copy -> pick voice/speed -> [Generate Local Dub] -> [Play Last] / [Open Folder]. Auto: --auto loads the first scene and generates it.
+- **`_1622_ZTTS_VoxCPM2_Batch`** — Feature Queue / 长片旁白队列: Batch reading queue Click path: one line per item -> pick voice/speed -> [Start Batch Synthesis] -> queue/log -> [Play Last] / [Open Folder]. Auto: --auto runs the built-in queue.
+- **`_1623_ZTTS_VoxCPM2_Voices`** — Narrator Roster / 旁白演员库: Voice audition room Click path: pick voice -> edit audition sample -> [Preview Selected Voice] -> [Play Last] / [Open Folder]. Auto: --auto auditions the default voice.
+- **`_1624_ZTTS_VoxCPM2_Diag`** — Projection Monitor / 放映机监控台: Engine health station Click path: [Run All Checks] -> inspect PASS/FAIL and service info -> optional [Ping]. Auto: --auto runs all 8 checks and screenshots the report.
+- **`_1652_ZTTS_VoxCPM2_Story`** — Feature Timeline / 长片分镜时间线: Storyboard sequencer Click path: edit script with [Scene] separators -> [Split Scenes] -> [Render All Scenes] -> review timeline/log. Auto: --auto splits and renders three sample scenes.
+- **`_1653_ZTTS_VoxCPM2_Teleprompter`** — Cinema Prompter / 电影提词器: Cue prompter Click path: edit the large prompt -> pick voice/speed -> [Cue & Synthesize] -> [Play Result]. Auto: --auto loads the sample cue and synthesizes it.
+- **`_1654_ZTTS_VoxCPM2_ScriptMaker`** — Trailer Writer / 预告片文案台: Script builder Click path: fill four fields -> [Build Script] -> review/edit preview -> [Synthesize Script] -> play. Auto: --auto fills the sample fields and synthesizes the script.
 
 ### Run examples
 
@@ -54,6 +58,9 @@ $env:TTS_LF_PYTHON = '<Python>\python.exe'
 .\demos\pascal\Binary\_1622_ZTTS_VoxCPM2_Batch.exe --auto --shot
 .\demos\pascal\Binary\_1623_ZTTS_VoxCPM2_Voices.exe --auto --shot
 .\demos\pascal\Binary\_1624_ZTTS_VoxCPM2_Diag.exe --auto --shot
+.\demos\pascal\Binary\_1652_ZTTS_VoxCPM2_Story.exe --auto --shot
+.\demos\pascal\Binary\_1653_ZTTS_VoxCPM2_Teleprompter.exe --auto --shot
+.\demos\pascal\Binary\_1654_ZTTS_VoxCPM2_ScriptMaker.exe --auto --shot
 ```
 
 ### Build
@@ -65,4 +72,3 @@ lazbuild.exe demos\pascal\_1620_ZTTS_VoxCPM2_Studio\_1620_ZTTS_VoxCPM2_Studio.lp
 ```
 
 Requires Lazarus 4.8 / FPC 3.2.2, the Z core Pascal units and the LingoFuse Pascal bindings (see `clients\pascal`).
-

@@ -13,7 +13,7 @@ uses
   SysUtils, Classes, Controls, Forms, StdCtrls, ExtCtrls, ComCtrls, Graphics, Dialogs,
   Clipbrd,
   Z.Core, Z.PascalStrings, Z.UPascalStrings,
-  TTS.Types, TTS.Client, TTS.Service.Manager, TTSDemo.Kit, TTSGui.Core;
+  TTS.Types, TTS.Client, TTS.Service.Manager, TTSDemo.Kit, TTSGui.Core, TTSGui.Theme;
 
 var
   GDemoExitCode: Integer = 1;
@@ -21,6 +21,7 @@ var
 type
   TZTTSDiagForm = class(TForm)
     PnlHeader: TPanel;
+    PaintBoxHeader: TPaintBox;
     LblTitle: TLabel;
     LblBadge: TLabel;
     LblPurpose: TLabel;
@@ -69,6 +70,7 @@ type
     procedure BtnPingClick(Sender: TObject);
     procedure BtnCopyClick(Sender: TObject);
     procedure BtnFolderClick(Sender: TObject);
+    procedure PaintBoxHeaderPaint(Sender: TObject);
     private
     procedure AddCheck(const AName, ADetail: string; AOk: Boolean);
     procedure RenderChecks;
@@ -85,7 +87,7 @@ implementation
 
 const
   CEngineId = 'voxcpm2';
-  CEngineTitle = 'VoxCPM2 (OpenBMB, tokenizer-free end-to-end TTS)';
+  CEngineTitle = 'VoxCPM2';
   CRepoName = 'zTTS-VoxCPM2';
   CEngineShort = 'VoxCPM2';
 
@@ -121,7 +123,7 @@ end;
 
 procedure TZTTSDiagForm.FormDestroy(Sender: TObject);
 begin
-  if FManager <> nil then
+  if (FManager <> nil) and (GetEnvironmentVariable('TTSGUI_KEEP_SERVICE') <> '1') then
     begin
       DisposeObject(FManager);
       FManager := nil;
@@ -165,12 +167,12 @@ begin
   if (FTotal > 0) and (FPassed >= FTotal) then
     begin
       LblStatus.Caption := Format('全部通过：%d/%d。', [FPassed, FTotal]);
-      LblStatus.Font.Color := clGreen;
+      LblStatus.Font.Color := 4891414;
     end
   else
     begin
       LblStatus.Caption := Format('自检未全部通过：%d/%d。', [FPassed, FTotal]);
-      LblStatus.Font.Color := clRed;
+      LblStatus.Font.Color := 2500316;
     end;
   AddLog(Format('summary %d/%d', [FPassed, FTotal]));
 end;
@@ -318,7 +320,7 @@ begin
       if not TTSEnsureService(GuiExeDir, FEndpoint, FManager, FServiceMsg) then
         begin
           LblStatus.Caption := '服务未就绪：' + FServiceMsg;
-          LblStatus.Font.Color := clRed;
+          LblStatus.Font.Color := 2500316;
           Exit;
         end;
     end;
@@ -329,13 +331,13 @@ begin
       begin
         msg := 'Pong: ' + FEndpoint + ' 服务在线';
         LblStatus.Caption := msg;
-        LblStatus.Font.Color := clGreen;
+        LblStatus.Font.Color := 4891414;
       end
     else
       begin
         msg := 'Ping 失败：' + FEndpoint;
         LblStatus.Caption := msg;
-        LblStatus.Font.Color := clRed;
+        LblStatus.Font.Color := 2500316;
       end;
     MemoService.Lines.Add(FormatDateTime('hh:nn:ss', Now) + '  ' + msg);
     AddLog(msg);
@@ -435,12 +437,12 @@ begin
   try
     Clipboard.AsText := MemoChecks.Text + #13#10 + MemoService.Text;
     LblStatus.Caption := '诊断摘要已复制到剪贴板。';
-    LblStatus.Font.Color := clGreen;
+    LblStatus.Font.Color := 4891414;
   except
     on e: Exception do
       begin
         LblStatus.Caption := '复制失败：' + e.Message;
-        LblStatus.Font.Color := clRed;
+        LblStatus.Font.Color := 2500316;
       end;
   end;
 end;
@@ -451,6 +453,12 @@ begin
     OpenFolder(string(FInfo.OutDir.Text))
   else
     OpenFolder(GuiExeDir);
+end;
+
+
+procedure TZTTSDiagForm.PaintBoxHeaderPaint(Sender: TObject);
+begin
+  PaintTSHeader(PaintBoxHeader, C32(17, 24, 39), C32(30, 41, 59), C32(212, 175, 55), 3);
 end;
 
 end.

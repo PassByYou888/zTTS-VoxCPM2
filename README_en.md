@@ -95,15 +95,18 @@ $env:TTS_LF_PYTHON = '<Python310+>\python.exe'
 - Model weights, virtual environments and the LingoFuse native DLLs are not stored in Git.
 
 
-## Lazarus GUI demos (5)
+## Lazarus GUI demos (8, distinct showcase themes)
 
-Besides the CLI self-test, this repository ships five Lazarus + FPC (LCL) native Windows GUI demos, all using the same LingoFuse `ipc:tts` protocol:
+Besides the CLI self-test, this repository ships eight Lazarus + FPC (LCL) native Windows GUI demos under the **VoxCPM2 Cinema** theme, all using the same LingoFuse `TTS` / `ipc:tts` endpoint:
 
-- `_1620_ZTTS_VoxCPM2_Studio` (Speaker Studio): Single-sentence voice workbench: type text, choose a voice, drag the speed slider, then synthesize, play the WAV, or open the output folder.
-- `_1621_ZTTS_VoxCPM2_Presets` (Preset Generator): Six built-in dubbing scenes (Product Launch, Tech News, Bedtime Story, Short Video Hook, Customer Greeting, Teaching Snippet); switching a scene fills editable copy and generates in one click.
-- `_1622_ZTTS_VoxCPM2_Batch` (Batch Reader): Multi-line batch synthesis: each line becomes its own WAV; queue and log update live on the right.
-- `_1623_ZTTS_VoxCPM2_Voices` (Voice Preview Room): Lists all voices exposed by the engine (default marked) and previews each voice with details.
-- `_1624_ZTTS_VoxCPM2_Diag` (Service Diagnostics): Eight end-to-end checks against the repository LingoFuse service (service_ready, client_connect, ping, tts_info, engine_present, list_voices, synth_roundtrip, engine_ready).
+- `_1620_ZTTS_VoxCPM2_Studio` (Cinema Narration Desk / 电影旁白台): Single-sentence voice workbench
+- `_1621_ZTTS_VoxCPM2_Presets` (Trailer Cards / 预告片场景卡): Scene preset deck
+- `_1622_ZTTS_VoxCPM2_Batch` (Feature Queue / 长片旁白队列): Batch reading queue
+- `_1623_ZTTS_VoxCPM2_Voices` (Narrator Roster / 旁白演员库): Voice audition room
+- `_1624_ZTTS_VoxCPM2_Diag` (Projection Monitor / 放映机监控台): Engine health station
+- `_1652_ZTTS_VoxCPM2_Story` (Feature Timeline / 长片分镜时间线): Storyboard sequencer
+- `_1653_ZTTS_VoxCPM2_Teleprompter` (Cinema Prompter / 电影提词器): Cue prompter
+- `_1654_ZTTS_VoxCPM2_ScriptMaker` (Trailer Writer / 预告片文案台): Script builder
 
 Every form is a real `.lfm` design file paired with `.pas` event/business code (no batch creation of standard controls in code), body text >= 12pt, and purpose plus click path are printed at the top of each window. Each program supports `--auto` and `--shot`. See `demos/pascal/README.md` for click paths, run/build commands and `demos/pascal/LEDGER.md` for the id ledger.
 

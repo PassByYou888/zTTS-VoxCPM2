@@ -6,10 +6,10 @@ object ZTTSDiagForm: TZTTSDiagForm
   Constraints.MinHeight = 780
   Constraints.MinWidth = 1160
   BorderStyle = bsSingle
-  Caption = 'zTTS-VoxCPM2 Service Diagnostics - LCL'
+  Caption = 'VoxCPM2 Cinema - Projection Monitor (Lazarus + FPC + LCL)'
   ClientHeight = 860
   ClientWidth = 1280
-  Color = clBtnFace
+  Color = 2758415
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
   Font.Height = -16
@@ -25,70 +25,85 @@ object ZTTSDiagForm: TZTTSDiagForm
     Left = 0
     Top = 0
     Width = 1280
-    Height = 130
+    Height = 164
     Align = alTop
     BevelOuter = bvNone
-    Color = clWhite
+    Color = 2562065
     ParentBackground = False
     ParentColor = False
     TabOrder = 0
+    object PaintBoxHeader: TPaintBox
+      Left = 0
+      Top = 0
+      Width = 1280
+      Height = 164
+      Align = alClient
+      OnPaint = PaintBoxHeaderPaint
+    end
     object LblTitle: TLabel
       Left = 20
       Top = 10
-      Width = 940
-      Height = 36
-      Caption = 'zTTS-VoxCPM2 服务诊断台 / Service Diagnostics'
-      Font.Color = clNavy
-      Font.Height = -24
+      Width = 980
+      Height = 42
+      Caption = 'VoxCPM2 Cinema  ·  放映机监控台 / Projection Monitor'
+      Font.Color = 9103101
+      Font.Height = -30
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
       Transparent = True
     end
     object LblBadge: TLabel
-      Left = 960
-      Top = 16
-      Width = 300
+      Left = 860
+      Top = 18
+      Width = 396
       Height = 26
       Alignment = taRightJustify
       AutoSize = False
-      Caption = 'LingoFuse TTS · engine voxcpm2'
-      Font.Color = clGray
+      Caption = 'VOXCPM2  ·  LingoFuse ipc:tts'
+      Font.Color = 14800331
       Font.Height = -16
       Font.Name = 'Microsoft YaHei UI'
       ParentFont = False
       Transparent = True
     end
     object LblPurpose: TLabel
-      Left = 20
-      Top = 54
-      Width = 1240
-      Height = 64
+      Left = 24
+      Top = 62
+      Width = 1232
+      Height = 94
       AutoSize = False
-      Caption = '用途：对 zTTS-VoxCPM2 的 LingoFuse 服务做 8 项端到端自检。点击路径：1. 点击 [运行全部自检]；2. 查看左侧逐项 PASS/FAIL；3. 右侧查看服务信息；4. 可点击 [Ping 服务] 单独探测。命令行 --auto 自动执行 8 项检查并输出结果、日志和截图。'
+      Caption = '【电影感长旁白 · 让每一帧都有画面】用途：对 VoxCPM2 Cinema 的 LingoFuse 服务做 8 项端到端体检。点击路径：1. 点击 [运行全部自检]；2. 左侧查看逐项 PASS/FAIL；3. 右侧查看服务信息；4. 可点击 [Ping 服务] 或 [复制诊断摘要]。命令行 --auto 自动完成 8 项检查并截图。'
       Font.Height = -16
       Font.Name = 'Microsoft YaHei UI'
       ParentFont = False
       Transparent = True
       WordWrap = True
+      Font.Color = 15788258
     end
   end
   object PnlMain: TPanel
     Left = 0
-    Top = 130
+    Top = 164
     Width = 1280
-    Height = 730
+    Height = 696
     Align = alClient
     BevelOuter = bvNone
     TabOrder = 1
+    Color = 2758415
+    ParentBackground = False
+    ParentColor = False
     object PnlLeft: TPanel
       Left = 0
       Top = 0
       Width = 640
-      Height = 730
+      Height = 696
       Align = alLeft
-      BevelOuter = bvLowered
+      BevelOuter = bvNone
       TabOrder = 0
+      Color = 3350551
+      ParentBackground = False
+      ParentColor = False
       object LblChecksCap: TLabel
         Left = 20
         Top = 14
@@ -97,6 +112,7 @@ object ZTTSDiagForm: TZTTSDiagForm
         Caption = '1. 自检项目（8 项）'
         Font.Style = [fsBold]
         ParentFont = False
+        Font.Color = 16381425
       end
       object MemoChecks: TMemo
         Left = 20
@@ -110,6 +126,8 @@ object ZTTSDiagForm: TZTTSDiagForm
         ScrollBars = ssAutoVertical
         TabOrder = 0
         WordWrap = True
+        Color = 16579320
+        Font.Color = 2758415
       end
       object ProgressBusy: TProgressBar
         Left = 20
@@ -162,6 +180,7 @@ object ZTTSDiagForm: TZTTSDiagForm
         Height = 74
         AutoSize = False
         Caption = '准备就绪：点击 [运行全部自检]。'
+        Font.Color = 16381425
         Font.Height = -16
         Font.Name = 'Microsoft YaHei UI'
         ParentFont = False
@@ -172,10 +191,13 @@ object ZTTSDiagForm: TZTTSDiagForm
       Left = 640
       Top = 0
       Width = 640
-      Height = 730
+      Height = 696
       Align = alClient
-      BevelOuter = bvLowered
+      BevelOuter = bvNone
       TabOrder = 1
+      Color = 3877150
+      ParentBackground = False
+      ParentColor = False
       object LblServiceCap: TLabel
         Left = 20
         Top = 14
@@ -184,6 +206,7 @@ object ZTTSDiagForm: TZTTSDiagForm
         Caption = '2. 服务信息'
         Font.Style = [fsBold]
         ParentFont = False
+        Font.Color = 16381425
       end
       object MemoService: TMemo
         Left = 20
@@ -197,6 +220,8 @@ object ZTTSDiagForm: TZTTSDiagForm
         ScrollBars = ssAutoVertical
         TabOrder = 0
         WordWrap = True
+        Color = 16579320
+        Font.Color = 2758415
       end
     end
   end

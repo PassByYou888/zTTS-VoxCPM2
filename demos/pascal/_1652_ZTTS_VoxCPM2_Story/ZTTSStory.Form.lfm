@@ -1,0 +1,346 @@
+object ZTTSStoryForm: TZTTSStoryForm
+  Left = 140
+  Top = 60
+  Width = 1280
+  Height = 880
+  Constraints.MinHeight = 800
+  Constraints.MinWidth = 1160
+  BorderStyle = bsSingle
+  Caption = 'VoxCPM2 Cinema - Feature Timeline (Lazarus + FPC + LCL)'
+  ClientHeight = 880
+  ClientWidth = 1280
+  Color = 2758415
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnShow = FormShow
+  TextHeight = 24
+  object PnlHeader: TPanel
+    Left = 0
+    Top = 0
+    Width = 1280
+    Height = 164
+    Align = alTop
+    BevelOuter = bvNone
+    Color = 2562065
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object PaintBoxHeader: TPaintBox
+      Left = 0
+      Top = 0
+      Width = 1280
+      Height = 164
+      Align = alClient
+      OnPaint = PaintBoxHeaderPaint
+    end
+    object LblTitle: TLabel
+      Left = 20
+      Top = 10
+      Width = 980
+      Height = 42
+      Caption = 'VoxCPM2 Cinema  ·  长片分镜时间线 / Feature Timeline'
+      Font.Color = 9103101
+      Font.Height = -30
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object LblBadge: TLabel
+      Left = 860
+      Top = 18
+      Width = 396
+      Height = 26
+      Alignment = taRightJustify
+      AutoSize = False
+      Caption = 'VOXCPM2  ·  LingoFuse ipc:tts'
+      Font.Color = 14800331
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+    object LblPurpose: TLabel
+      Left = 24
+      Top = 62
+      Width = 1232
+      Height = 94
+      AutoSize = False
+      Caption = '【电影感长旁白 · 让每一帧都有画面】用途：VoxCPM2 Cinema 分镜配音台，把长文案按场景拆成镜头逐条生成。点击路径：1. 左侧用 [Scene] 或空行分隔场景；2. 点击 [拆分分镜]；3. 选音色与语速；4. 点击 [渲染全部分镜]，右侧查看每镜状态。命令行 --auto 自动拆分并渲染 3 个示例分镜。'
+      Font.Color = 15788258
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+  end
+  object PnlMain: TPanel
+    Left = 0
+    Top = 164
+    Width = 1280
+    Height = 716
+    Align = alClient
+    BevelOuter = bvNone
+    Color = 2758415
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 1
+    object PnlLeft: TPanel
+      Left = 0
+      Top = 0
+      Width = 570
+      Height = 716
+      Align = alLeft
+      BevelOuter = bvNone
+      Color = 3350551
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 0
+      object LblScriptCap: TLabel
+        Left = 20
+        Top = 16
+        Width = 520
+        Height = 28
+        Caption = '1. 分镜脚本（用 [Scene] 或空行分隔场景）'
+        Font.Color = 16381425
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = True
+      end
+      object MemoScenes: TMemo
+        Left = 20
+        Top = 48
+        Width = 520
+        Height = 286
+        Color = 16579320
+        Font.Color = 2758415
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        ParentFont = False
+        ScrollBars = ssAutoVertical
+        TabOrder = 0
+        WordWrap = True
+      end
+      object LblVoiceCap: TLabel
+        Left = 20
+        Top = 348
+        Width = 100
+        Height = 24
+        Caption = '2. 音色'
+        Font.Color = 16381425
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = True
+      end
+      object CmbVoice: TComboBox
+        Left = 20
+        Top = 378
+        Width = 330
+        Height = 34
+        Color = 16579320
+        Font.Color = 2758415
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        ParentFont = False
+        Style = csDropDownList
+        TabOrder = 1
+      end
+      object LblSpeedCap: TLabel
+        Left = 374
+        Top = 348
+        Width = 90
+        Height = 24
+        Caption = '3. 语速'
+        Font.Color = 16381425
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = True
+      end
+      object LblSpeedVal: TLabel
+        Left = 464
+        Top = 348
+        Width = 76
+        Height = 24
+        Alignment = taRightJustify
+        AutoSize = False
+        Caption = '1.00x'
+        Font.Color = 9103101
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        ParentFont = False
+        Transparent = True
+      end
+      object TrkSpeed: TTrackBar
+        Left = 370
+        Top = 378
+        Width = 170
+        Height = 34
+        Max = 200
+        Min = 50
+        Position = 100
+        Frequency = 25
+        TabOrder = 2
+        OnChange = TrkSpeedChange
+      end
+      object BtnSplit: TButton
+        Left = 20
+        Top = 432
+        Width = 160
+        Height = 46
+        Caption = '拆分分镜'
+        TabOrder = 3
+        OnClick = BtnSplitClick
+      end
+      object BtnRender: TButton
+        Left = 190
+        Top = 432
+        Width = 190
+        Height = 46
+        Caption = '渲染全部分镜'
+        Default = True
+        TabOrder = 4
+        OnClick = BtnRenderClick
+      end
+      object BtnPlayLast: TButton
+        Left = 390
+        Top = 432
+        Width = 150
+        Height = 46
+        Caption = '播放最后一镜'
+        TabOrder = 5
+        OnClick = BtnPlayLastClick
+      end
+      object BtnFolder: TButton
+        Left = 20
+        Top = 490
+        Width = 160
+        Height = 40
+        Caption = '打开输出目录'
+        TabOrder = 6
+        OnClick = BtnFolderClick
+      end
+      object ProgressBusy: TProgressBar
+        Left = 190
+        Top = 502
+        Width = 350
+        Height = 16
+        TabOrder = 7
+      end
+      object LblStatus: TLabel
+        Left = 20
+        Top = 544
+        Width = 520
+        Height = 36
+        AutoSize = False
+        Caption = '正在准备服务...'
+        Font.Color = 16381425
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        ParentFont = False
+        Transparent = True
+        Layout = tlCenter
+        WordWrap = True
+      end
+      object LblSummary: TLabel
+        Left = 20
+        Top = 592
+        Width = 520
+        Height = 86
+        AutoSize = False
+        Caption = '提示：每个分镜输出独立 WAV；渲染完成后右侧时间线会标记 [OK]。'
+        Font.Color = 12100500
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        ParentFont = False
+        Transparent = True
+        WordWrap = True
+      end
+    end
+    object PnlRight: TPanel
+      Left = 570
+      Top = 0
+      Width = 710
+      Height = 716
+      Align = alClient
+      BevelOuter = bvNone
+      Color = 3877150
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 1
+      object LblTimelineCap: TLabel
+        Left = 22
+        Top = 16
+        Width = 600
+        Height = 28
+        Caption = '4. 分镜时间线（自动拆分结果）'
+        Font.Color = 16381425
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = True
+      end
+      object LstScenes: TListBox
+        Left = 22
+        Top = 48
+        Width = 666
+        Height = 286
+        Color = 16579320
+        Font.Color = 2758415
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        ParentFont = False
+        TabOrder = 0
+      end
+      object LblStoryLogCap: TLabel
+        Left = 22
+        Top = 352
+        Width = 300
+        Height = 26
+        Caption = '5. 渲染日志'
+        Font.Color = 16381425
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = True
+      end
+      object MemoLog: TMemo
+        Left = 22
+        Top = 384
+        Width = 666
+        Height = 306
+        Color = 16579320
+        Font.Color = 2758415
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        ParentFont = False
+        ReadOnly = True
+        ScrollBars = ssAutoVertical
+        TabOrder = 1
+        WordWrap = True
+      end
+    end
+  end
+  object TimerPoll: TTimer
+    Enabled = False
+    Interval = 250
+    OnTimer = TimerPollTimer
+    Left = 1080
+    Top = 30
+  end
+end

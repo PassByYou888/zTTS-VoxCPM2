@@ -6,10 +6,10 @@ object ZTTSBatchForm: TZTTSBatchForm
   Constraints.MinHeight = 780
   Constraints.MinWidth = 1160
   BorderStyle = bsSingle
-  Caption = 'zTTS-VoxCPM2 Batch Reader - LCL'
+  Caption = 'VoxCPM2 Cinema - Feature Queue (Lazarus + FPC + LCL)'
   ClientHeight = 860
   ClientWidth = 1280
-  Color = clBtnFace
+  Color = 2758415
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
   Font.Height = -16
@@ -25,70 +25,85 @@ object ZTTSBatchForm: TZTTSBatchForm
     Left = 0
     Top = 0
     Width = 1280
-    Height = 130
+    Height = 164
     Align = alTop
     BevelOuter = bvNone
-    Color = clWhite
+    Color = 2562065
     ParentBackground = False
     ParentColor = False
     TabOrder = 0
+    object PaintBoxHeader: TPaintBox
+      Left = 0
+      Top = 0
+      Width = 1280
+      Height = 164
+      Align = alClient
+      OnPaint = PaintBoxHeaderPaint
+    end
     object LblTitle: TLabel
       Left = 20
       Top = 10
-      Width = 940
-      Height = 36
-      Caption = 'zTTS-VoxCPM2 批量朗读台 / Batch Reader'
-      Font.Color = clNavy
-      Font.Height = -24
+      Width = 980
+      Height = 42
+      Caption = 'VoxCPM2 Cinema  ·  长片旁白队列 / Feature Queue'
+      Font.Color = 9103101
+      Font.Height = -30
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
       Transparent = True
     end
     object LblBadge: TLabel
-      Left = 960
-      Top = 16
-      Width = 300
+      Left = 860
+      Top = 18
+      Width = 396
       Height = 26
       Alignment = taRightJustify
       AutoSize = False
-      Caption = 'LingoFuse TTS · engine voxcpm2'
-      Font.Color = clGray
+      Caption = 'VOXCPM2  ·  LingoFuse ipc:tts'
+      Font.Color = 14800331
       Font.Height = -16
       Font.Name = 'Microsoft YaHei UI'
       ParentFont = False
       Transparent = True
     end
     object LblPurpose: TLabel
-      Left = 20
-      Top = 54
-      Width = 1240
-      Height = 64
+      Left = 24
+      Top = 62
+      Width = 1232
+      Height = 94
       AutoSize = False
-      Caption = '用途：演示 zTTS-VoxCPM2 逐行批量合成，每行生成一个独立 WAV。点击路径：1. 在左侧文本框按行输入多条文案；2. 选音色和语速；3. 点击 [开始批量合成]，查看右侧队列和日志；4. 完成后点击 [播放最后一条] 或 [打开目录]。命令行 --auto 自动跑完示例队列。'
+      Caption = '【电影感长旁白 · 让每一帧都有画面】用途：VoxCPM2 Cinema 批量朗读队列，演示 voxcpm2 逐行生成独立 WAV。点击路径：1. 左侧逐行输入文案；2. 选音色与语速；3. 点击 [开始批量合成]；4. 右侧查看队列状态与日志，完成后播放或打开目录。命令行 --auto 自动跑完示例队列。'
       Font.Height = -16
       Font.Name = 'Microsoft YaHei UI'
       ParentFont = False
       Transparent = True
       WordWrap = True
+      Font.Color = 15788258
     end
   end
   object PnlMain: TPanel
     Left = 0
-    Top = 130
+    Top = 164
     Width = 1280
-    Height = 730
+    Height = 696
     Align = alClient
     BevelOuter = bvNone
     TabOrder = 1
+    Color = 2758415
+    ParentBackground = False
+    ParentColor = False
     object PnlLeft: TPanel
       Left = 0
       Top = 0
       Width = 560
-      Height = 730
+      Height = 696
       Align = alLeft
-      BevelOuter = bvLowered
+      BevelOuter = bvNone
       TabOrder = 0
+      Color = 3350551
+      ParentBackground = False
+      ParentColor = False
       object LblScriptCap: TLabel
         Left = 20
         Top = 14
@@ -97,6 +112,7 @@ object ZTTSBatchForm: TZTTSBatchForm
         Caption = '1. 每行一条文本（批量朗读脚本）'
         Font.Style = [fsBold]
         ParentFont = False
+        Font.Color = 16381425
       end
       object MemoScript: TMemo
         Left = 20
@@ -110,9 +126,11 @@ object ZTTSBatchForm: TZTTSBatchForm
         TabOrder = 0
         WordWrap = False
         Lines.Strings = (
-          'Welcome to the VoxCPM2 batch reader demo.'
-          'Each line becomes its own WAV file.'
-          'Batch synthesis uses the same LingoFuse IPC.')
+          'Teaser line. A signal appeared beyond the quiet mountains.'
+          'Second line. No map could show what waited on the other side.'
+          'Final line. The journey began at first light.')
+        Color = 16579320
+        Font.Color = 2758415
       end
       object LblVoiceCap: TLabel
         Left = 20
@@ -122,6 +140,7 @@ object ZTTSBatchForm: TZTTSBatchForm
         Caption = '2. 音色'
         Font.Style = [fsBold]
         ParentFont = False
+        Font.Color = 16381425
       end
       object CmbVoice: TComboBox
         Left = 20
@@ -130,6 +149,8 @@ object ZTTSBatchForm: TZTTSBatchForm
         Height = 34
         Style = csDropDownList
         TabOrder = 1
+        Color = 16579320
+        Font.Color = 2758415
       end
       object LblSpeedCap: TLabel
         Left = 340
@@ -139,6 +160,7 @@ object ZTTSBatchForm: TZTTSBatchForm
         Caption = '语速'
         Font.Style = [fsBold]
         ParentFont = False
+        Font.Color = 16381425
       end
       object LblSpeedVal: TLabel
         Left = 460
@@ -148,7 +170,7 @@ object ZTTSBatchForm: TZTTSBatchForm
         Alignment = taRightJustify
         AutoSize = False
         Caption = '1.00x'
-        Font.Color = clNavy
+        Font.Color = 9103101
         ParentFont = False
       end
       object TrkSpeed: TTrackBar
@@ -225,6 +247,7 @@ object ZTTSBatchForm: TZTTSBatchForm
         Height = 24
         AutoSize = False
         Caption = '0/0 条完成'
+        Font.Color = 16381425
         Font.Height = -16
         Font.Name = 'Microsoft YaHei UI'
         ParentFont = False
@@ -237,6 +260,7 @@ object ZTTSBatchForm: TZTTSBatchForm
         Height = 26
         AutoSize = False
         Caption = '正在准备服务...'
+        Font.Color = 16381425
         Font.Height = -16
         Font.Name = 'Microsoft YaHei UI'
         ParentFont = False
@@ -247,10 +271,13 @@ object ZTTSBatchForm: TZTTSBatchForm
       Left = 560
       Top = 0
       Width = 720
-      Height = 730
+      Height = 696
       Align = alClient
-      BevelOuter = bvLowered
+      BevelOuter = bvNone
       TabOrder = 1
+      Color = 3877150
+      ParentBackground = False
+      ParentColor = False
       object LblQueueCap: TLabel
         Left = 20
         Top = 14
@@ -259,6 +286,7 @@ object ZTTSBatchForm: TZTTSBatchForm
         Caption = '3. 任务队列与状态'
         Font.Style = [fsBold]
         ParentFont = False
+        Font.Color = 16381425
       end
       object LstQueue: TListBox
         Left = 20
@@ -269,6 +297,8 @@ object ZTTSBatchForm: TZTTSBatchForm
         Font.Name = 'Microsoft YaHei UI'
         ParentFont = False
         TabOrder = 0
+        Color = 16579320
+        Font.Color = 2758415
       end
       object LblBatchLogCap: TLabel
         Left = 20
@@ -278,6 +308,7 @@ object ZTTSBatchForm: TZTTSBatchForm
         Caption = '4. 批量合成日志'
         Font.Style = [fsBold]
         ParentFont = False
+        Font.Color = 16381425
       end
       object MemoBatchLog: TMemo
         Left = 20
@@ -291,6 +322,8 @@ object ZTTSBatchForm: TZTTSBatchForm
         ScrollBars = ssAutoVertical
         TabOrder = 1
         WordWrap = True
+        Color = 16579320
+        Font.Color = 2758415
       end
     end
   end

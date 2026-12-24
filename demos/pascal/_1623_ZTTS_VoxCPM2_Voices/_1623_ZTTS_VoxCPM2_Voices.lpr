@@ -1,5 +1,5 @@
 program _1623_ZTTS_VoxCPM2_Voices;
-{ _1623_ZTTS_VoxCPM2_Voices - zTTS-VoxCPM2 Voice Preview (Lazarus + FPC + LCL).
+{ _1623_ZTTS_VoxCPM2_Voices - zTTS-VoxCPM2 Voices (Lazarus + FPC + LCL).
   UI is defined in the paired .lfm design file; this program only boots it.
   Command line: --auto  --endpoint=ipc:tts  --shot=<png path> }
 {$mode objfpc}{$H+}
@@ -17,7 +17,7 @@ begin
   RequireDerivedFormResource := True;
   Application.Scaled := True;
   Application.Initialize;
-  Application.Title := 'zTTS-VoxCPM2 Voice Preview';
+  Application.Title := 'VoxCPM2 Cinema - Narrator Roster';
   Application.CreateForm(TZTTSVoicesForm, ZTTSVoicesForm);
   Application.Run;
   ExitCode := GDemoExitCode;

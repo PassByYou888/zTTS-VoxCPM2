@@ -185,6 +185,7 @@ end;
 procedure TTSClientBye(C: TTTSClient; const AReason: string; ATimeoutMs: uint64);
 begin
   if C = nil then Exit;
+  if GetEnvironmentVariable('TTSGUI_KEEP_SERVICE') = '1' then Exit;
   try
 {$IFDEF TTS_OLD_API}
     C.Disconnect;
@@ -230,7 +231,7 @@ begin
     'synth     : ' + IntToStr(AInfo.SynthCount) +
       '  fail=' + IntToStr(AInfo.FailCount) + #13#10 +
     'uptime    : ' + FormatFloat('0.0', AInfo.UptimeS) + ' s' + #13#10 +
-    'out_dir   : ' + string(AInfo.OutDir.Text) + #13#10 +
+    'out_dir   : (service output folder)' + #13#10 +
     'summary   : ' + string(AInfo.Summary.Text);
 end;
 

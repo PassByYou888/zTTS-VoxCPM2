@@ -6,10 +6,10 @@ object ZTTSVoicesForm: TZTTSVoicesForm
   Constraints.MinHeight = 780
   Constraints.MinWidth = 1160
   BorderStyle = bsSingle
-  Caption = 'zTTS-VoxCPM2 Voice Preview Room - LCL'
+  Caption = 'VoxCPM2 Cinema - Narrator Roster (Lazarus + FPC + LCL)'
   ClientHeight = 860
   ClientWidth = 1280
-  Color = clBtnFace
+  Color = 2758415
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
   Font.Height = -16
@@ -25,70 +25,85 @@ object ZTTSVoicesForm: TZTTSVoicesForm
     Left = 0
     Top = 0
     Width = 1280
-    Height = 130
+    Height = 164
     Align = alTop
     BevelOuter = bvNone
-    Color = clWhite
+    Color = 2562065
     ParentBackground = False
     ParentColor = False
     TabOrder = 0
+    object PaintBoxHeader: TPaintBox
+      Left = 0
+      Top = 0
+      Width = 1280
+      Height = 164
+      Align = alClient
+      OnPaint = PaintBoxHeaderPaint
+    end
     object LblTitle: TLabel
       Left = 20
       Top = 10
-      Width = 940
-      Height = 36
-      Caption = 'zTTS-VoxCPM2 音色试听室 / Voice Preview Room'
-      Font.Color = clNavy
-      Font.Height = -24
+      Width = 980
+      Height = 42
+      Caption = 'VoxCPM2 Cinema  ·  旁白演员库 / Narrator Roster'
+      Font.Color = 9103101
+      Font.Height = -30
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
       Transparent = True
     end
     object LblBadge: TLabel
-      Left = 960
-      Top = 16
-      Width = 300
+      Left = 860
+      Top = 18
+      Width = 396
       Height = 26
       Alignment = taRightJustify
       AutoSize = False
-      Caption = 'LingoFuse TTS · engine voxcpm2'
-      Font.Color = clGray
+      Caption = 'VOXCPM2  ·  LingoFuse ipc:tts'
+      Font.Color = 14800331
       Font.Height = -16
       Font.Name = 'Microsoft YaHei UI'
       ParentFont = False
       Transparent = True
     end
     object LblPurpose: TLabel
-      Left = 20
-      Top = 54
-      Width = 1240
-      Height = 64
+      Left = 24
+      Top = 62
+      Width = 1232
+      Height = 94
       AutoSize = False
-      Caption = '用途：列出 zTTS-VoxCPM2 的全部音色并逐个试听。点击路径：1. 等服务就绪后在左侧选择音色；2. 在右侧修改试听样本文本；3. 点击 [试听所选音色]；4. 完成后点击 [播放上次试听]。命令行 --auto 会自动选择默认音色并完成一次试听。'
+      Caption = '【电影感长旁白 · 让每一帧都有画面】用途：VoxCPM2 Cinema 试音间，列出 voxcpm2 当前可用音色并逐条试听。点击路径：1. 左侧选择音色；2. 右侧修改试听样本；3. 点击 [试听所选音色]；4. 点击 [播放上次试听] 回放。命令行 --auto 选择默认音色完成一次试听。'
       Font.Height = -16
       Font.Name = 'Microsoft YaHei UI'
       ParentFont = False
       Transparent = True
       WordWrap = True
+      Font.Color = 15788258
     end
   end
   object PnlMain: TPanel
     Left = 0
-    Top = 130
+    Top = 164
     Width = 1280
-    Height = 730
+    Height = 696
     Align = alClient
     BevelOuter = bvNone
     TabOrder = 1
+    Color = 2758415
+    ParentBackground = False
+    ParentColor = False
     object PnlLeft: TPanel
       Left = 0
       Top = 0
       Width = 420
-      Height = 730
+      Height = 696
       Align = alLeft
-      BevelOuter = bvLowered
+      BevelOuter = bvNone
       TabOrder = 0
+      Color = 3350551
+      ParentBackground = False
+      ParentColor = False
       object LblVoicesCap: TLabel
         Left = 20
         Top = 14
@@ -97,6 +112,7 @@ object ZTTSVoicesForm: TZTTSVoicesForm
         Caption = '1. 可用音色列表'
         Font.Style = [fsBold]
         ParentFont = False
+        Font.Color = 16381425
       end
       object LstVoices: TListBox
         Left = 20
@@ -108,6 +124,8 @@ object ZTTSVoicesForm: TZTTSVoicesForm
         ParentFont = False
         TabOrder = 0
         OnClick = LstVoicesClick
+        Color = 16579320
+        Font.Color = 2758415
       end
       object LblCount: TLabel
         Left = 20
@@ -115,7 +133,7 @@ object ZTTSVoicesForm: TZTTSVoicesForm
         Width = 380
         Height = 26
         Caption = '共 0 个音色'
-        Font.Color = clNavy
+        Font.Color = 9103101
         ParentFont = False
       end
       object BtnRefresh: TButton
@@ -169,6 +187,7 @@ object ZTTSVoicesForm: TZTTSVoicesForm
         Height = 34
         AutoSize = False
         Caption = '正在准备服务...'
+        Font.Color = 16381425
         Font.Height = -16
         Font.Name = 'Microsoft YaHei UI'
         ParentFont = False
@@ -181,7 +200,7 @@ object ZTTSVoicesForm: TZTTSVoicesForm
         Height = 110
         AutoSize = False
         Caption = '提示：单引擎项目通常提供一个或少量音色；试听使用当前 LingoFuse 服务，生成后的 WAV 保存在可执行文件同目录（自动模式）或服务输出目录（手动模式）。'
-        Font.Color = clGray
+        Font.Color = 12100500
         Font.Height = -16
         Font.Name = 'Microsoft YaHei UI'
         ParentFont = False
@@ -192,10 +211,13 @@ object ZTTSVoicesForm: TZTTSVoicesForm
       Left = 420
       Top = 0
       Width = 860
-      Height = 730
+      Height = 696
       Align = alClient
-      BevelOuter = bvLowered
+      BevelOuter = bvNone
       TabOrder = 1
+      Color = 3877150
+      ParentBackground = False
+      ParentColor = False
       object LblDetailCap: TLabel
         Left = 20
         Top = 14
@@ -204,6 +226,7 @@ object ZTTSVoicesForm: TZTTSVoicesForm
         Caption = '2. 服务与音色详情'
         Font.Style = [fsBold]
         ParentFont = False
+        Font.Color = 16381425
       end
       object MemoDetail: TMemo
         Left = 20
@@ -217,6 +240,8 @@ object ZTTSVoicesForm: TZTTSVoicesForm
         ScrollBars = ssAutoVertical
         TabOrder = 0
         WordWrap = True
+        Color = 16579320
+        Font.Color = 2758415
       end
       object LblSampleCap: TLabel
         Left = 20
@@ -226,6 +251,7 @@ object ZTTSVoicesForm: TZTTSVoicesForm
         Caption = '3. 试听样本文本'
         Font.Style = [fsBold]
         ParentFont = False
+        Font.Color = 16381425
       end
       object MemoSample: TMemo
         Left = 20
@@ -239,7 +265,9 @@ object ZTTSVoicesForm: TZTTSVoicesForm
         TabOrder = 1
         WordWrap = True
         Lines.Strings = (
-          'Hello, this is a voice preview for zTTS-VoxCPM2.')
+          'This is VoxCPM2 Cinema, telling stories on the widest screen.')
+        Color = 16579320
+        Font.Color = 2758415
       end
       object LblVoiceLogCap: TLabel
         Left = 20
@@ -249,6 +277,7 @@ object ZTTSVoicesForm: TZTTSVoicesForm
         Caption = '4. 试听日志'
         Font.Style = [fsBold]
         ParentFont = False
+        Font.Color = 16381425
       end
       object MemoVoiceLog: TMemo
         Left = 20
@@ -262,6 +291,8 @@ object ZTTSVoicesForm: TZTTSVoicesForm
         ScrollBars = ssAutoVertical
         TabOrder = 2
         WordWrap = True
+        Color = 16579320
+        Font.Color = 2758415
       end
     end
   end

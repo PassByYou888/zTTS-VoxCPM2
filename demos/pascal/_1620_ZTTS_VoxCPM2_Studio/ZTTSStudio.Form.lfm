@@ -6,10 +6,10 @@ object ZTTSStudioForm: TZTTSStudioForm
   Constraints.MinHeight = 780
   Constraints.MinWidth = 1160
   BorderStyle = bsSingle
-  Caption = 'zTTS-VoxCPM2 Studio - LCL single-engine voice workbench'
+  Caption = 'VoxCPM2 Cinema - Cinema Narration Desk (Lazarus + FPC + LCL)'
   ClientHeight = 860
   ClientWidth = 1280
-  Color = clBtnFace
+  Color = 2758415
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
   Font.Height = -16
@@ -25,70 +25,85 @@ object ZTTSStudioForm: TZTTSStudioForm
     Left = 0
     Top = 0
     Width = 1280
-    Height = 130
+    Height = 164
     Align = alTop
     BevelOuter = bvNone
-    Color = clWhite
+    Color = 2562065
     ParentBackground = False
     ParentColor = False
     TabOrder = 0
+    object PaintBoxHeader: TPaintBox
+      Left = 0
+      Top = 0
+      Width = 1280
+      Height = 164
+      Align = alClient
+      OnPaint = PaintBoxHeaderPaint
+    end
     object LblTitle: TLabel
       Left = 20
       Top = 10
-      Width = 940
-      Height = 36
-      Caption = 'zTTS-VoxCPM2 单引擎语音工作台 / Voice Studio'
-      Font.Color = clNavy
-      Font.Height = -24
+      Width = 980
+      Height = 42
+      Caption = 'VoxCPM2 Cinema  ·  电影旁白台 / Cinema Narration Desk'
+      Font.Color = 9103101
+      Font.Height = -30
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
       Transparent = True
     end
     object LblBadge: TLabel
-      Left = 960
-      Top = 16
-      Width = 300
+      Left = 860
+      Top = 18
+      Width = 396
       Height = 26
       Alignment = taRightJustify
       AutoSize = False
-      Caption = 'LingoFuse TTS · engine voxcpm2'
-      Font.Color = clGray
+      Caption = 'VOXCPM2  ·  LingoFuse ipc:tts'
+      Font.Color = 14800331
       Font.Height = -16
       Font.Name = 'Microsoft YaHei UI'
       ParentFont = False
       Transparent = True
     end
     object LblPurpose: TLabel
-      Left = 20
-      Top = 54
-      Width = 1240
-      Height = 64
+      Left = 24
+      Top = 62
+      Width = 1232
+      Height = 94
       AutoSize = False
-      Caption = '用途：演示 zTTS-VoxCPM2 单引擎语音合成。点击路径：1. 在文本框输入或保留示例文本；2. 选择音色并拖动语速；3. 点击 [合成并试听] 等待完成；4. 点击 [播放] 试听，或 [打开目录] 查看 WAV。命令行 --auto 会自动执行同样的点击流程并输出结果、日志和截图。'
+      Caption = '【电影感长旁白 · 让每一帧都有画面】用途：VoxCPM2 Cinema 主创作台，围绕 voxcpm2 单引擎完成一次可回放的语音合成。点击路径：1. 选音色并调节语速；2. 点击 [换一段示例] 或直接编辑文案；3. 点击 [开始合成]；4. 点击 [播放结果] 试听，右侧查看参数与日志。命令行 --auto 自动合成首条示例。'
       Font.Height = -16
       Font.Name = 'Microsoft YaHei UI'
       ParentFont = False
       Transparent = True
       WordWrap = True
+      Font.Color = 15788258
     end
   end
   object PnlMain: TPanel
     Left = 0
-    Top = 130
+    Top = 164
     Width = 1280
-    Height = 730
+    Height = 696
     Align = alClient
     BevelOuter = bvNone
     TabOrder = 1
+    Color = 2758415
+    ParentBackground = False
+    ParentColor = False
     object PnlLeft: TPanel
       Left = 0
       Top = 0
       Width = 700
-      Height = 730
+      Height = 696
       Align = alLeft
-      BevelOuter = bvLowered
+      BevelOuter = bvNone
       TabOrder = 0
+      Color = 3350551
+      ParentBackground = False
+      ParentColor = False
       object LblTextCap: TLabel
         Left = 20
         Top = 14
@@ -97,6 +112,7 @@ object ZTTSStudioForm: TZTTSStudioForm
         Caption = '1. 输入文本（中文 / English）'
         Font.Style = [fsBold]
         ParentFont = False
+        Font.Color = 16381425
       end
       object MemoText: TMemo
         Left = 20
@@ -111,6 +127,8 @@ object ZTTSStudioForm: TZTTSStudioForm
         WordWrap = True
         Lines.Strings = (
           'Hello from VoxCPM2. This standalone demo speaks through the same LingoFuse protocol.')
+        Color = 16579320
+        Font.Color = 2758415
       end
       object LblVoiceCap: TLabel
         Left = 20
@@ -120,6 +138,7 @@ object ZTTSStudioForm: TZTTSStudioForm
         Caption = '2. 音色'
         Font.Style = [fsBold]
         ParentFont = False
+        Font.Color = 16381425
       end
       object CmbVoice: TComboBox
         Left = 100
@@ -129,6 +148,8 @@ object ZTTSStudioForm: TZTTSStudioForm
         Style = csDropDownList
         TabOrder = 1
         OnChange = CmbVoiceChange
+        Color = 16579320
+        Font.Color = 2758415
       end
       object LblSpeedCap: TLabel
         Left = 430
@@ -138,6 +159,7 @@ object ZTTSStudioForm: TZTTSStudioForm
         Caption = '语速'
         Font.Style = [fsBold]
         ParentFont = False
+        Font.Color = 16381425
       end
       object LblSpeedVal: TLabel
         Left = 526
@@ -145,7 +167,7 @@ object ZTTSStudioForm: TZTTSStudioForm
         Width = 110
         Height = 26
         Caption = '1.00x'
-        Font.Color = clNavy
+        Font.Color = 9103101
         ParentFont = False
       end
       object TrkSpeed: TTrackBar
@@ -211,6 +233,7 @@ object ZTTSStudioForm: TZTTSStudioForm
         Height = 32
         AutoSize = False
         Caption = '正在准备服务...'
+        Font.Color = 16381425
         Font.Height = -16
         Font.Name = 'Microsoft YaHei UI'
         ParentFont = False
@@ -224,6 +247,7 @@ object ZTTSStudioForm: TZTTSStudioForm
         Caption = '3. 合成结果'
         Font.Style = [fsBold]
         ParentFont = False
+        Font.Color = 16381425
       end
       object MemoResult: TMemo
         Left = 20
@@ -237,16 +261,21 @@ object ZTTSStudioForm: TZTTSStudioForm
         ScrollBars = ssAutoVertical
         TabOrder = 8
         WordWrap = True
+        Color = 16579320
+        Font.Color = 2758415
       end
     end
     object PnlRight: TPanel
       Left = 700
       Top = 0
       Width = 580
-      Height = 730
+      Height = 696
       Align = alClient
-      BevelOuter = bvLowered
+      BevelOuter = bvNone
       TabOrder = 1
+      Color = 3877150
+      ParentBackground = False
+      ParentColor = False
       object LblLogCap: TLabel
         Left = 20
         Top = 14
@@ -255,6 +284,7 @@ object ZTTSStudioForm: TZTTSStudioForm
         Caption = '运行日志'
         Font.Style = [fsBold]
         ParentFont = False
+        Font.Color = 16381425
       end
       object MemoLog: TMemo
         Left = 20
@@ -268,6 +298,8 @@ object ZTTSStudioForm: TZTTSStudioForm
         ScrollBars = ssAutoVertical
         TabOrder = 0
         WordWrap = True
+        Color = 16579320
+        Font.Color = 2758415
       end
     end
   end
