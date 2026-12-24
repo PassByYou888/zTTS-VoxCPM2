@@ -1,0 +1,304 @@
+object ZTTSBatchForm: TZTTSBatchForm
+  Left = 180
+  Top = 80
+  Width = 1280
+  Height = 860
+  Constraints.MinHeight = 780
+  Constraints.MinWidth = 1160
+  BorderStyle = bsSingle
+  Caption = 'zTTS-VoxCPM2 Batch Reader - LCL'
+  ClientHeight = 860
+  ClientWidth = 1280
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnShow = FormShow
+  TextHeight = 24
+  object PnlHeader: TPanel
+    Left = 0
+    Top = 0
+    Width = 1280
+    Height = 130
+    Align = alTop
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object LblTitle: TLabel
+      Left = 20
+      Top = 10
+      Width = 940
+      Height = 36
+      Caption = 'zTTS-VoxCPM2 批量朗读台 / Batch Reader'
+      Font.Color = clNavy
+      Font.Height = -24
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object LblBadge: TLabel
+      Left = 960
+      Top = 16
+      Width = 300
+      Height = 26
+      Alignment = taRightJustify
+      AutoSize = False
+      Caption = 'LingoFuse TTS · engine voxcpm2'
+      Font.Color = clGray
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+    object LblPurpose: TLabel
+      Left = 20
+      Top = 54
+      Width = 1240
+      Height = 64
+      AutoSize = False
+      Caption = '用途：演示 zTTS-VoxCPM2 逐行批量合成，每行生成一个独立 WAV。点击路径：1. 在左侧文本框按行输入多条文案；2. 选音色和语速；3. 点击 [开始批量合成]，查看右侧队列和日志；4. 完成后点击 [播放最后一条] 或 [打开目录]。命令行 --auto 自动跑完示例队列。'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+  end
+  object PnlMain: TPanel
+    Left = 0
+    Top = 130
+    Width = 1280
+    Height = 730
+    Align = alClient
+    BevelOuter = bvNone
+    TabOrder = 1
+    object PnlLeft: TPanel
+      Left = 0
+      Top = 0
+      Width = 560
+      Height = 730
+      Align = alLeft
+      BevelOuter = bvLowered
+      TabOrder = 0
+      object LblScriptCap: TLabel
+        Left = 20
+        Top = 14
+        Width = 360
+        Height = 26
+        Caption = '1. 每行一条文本（批量朗读脚本）'
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object MemoScript: TMemo
+        Left = 20
+        Top = 44
+        Width = 520
+        Height = 360
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        ParentFont = False
+        ScrollBars = ssAutoVertical
+        TabOrder = 0
+        WordWrap = False
+        Lines.Strings = (
+          'Welcome to the VoxCPM2 batch reader demo.'
+          'Each line becomes its own WAV file.'
+          'Batch synthesis uses the same LingoFuse IPC.')
+      end
+      object LblVoiceCap: TLabel
+        Left = 20
+        Top = 414
+        Width = 100
+        Height = 26
+        Caption = '2. 音色'
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object CmbVoice: TComboBox
+        Left = 20
+        Top = 444
+        Width = 300
+        Height = 34
+        Style = csDropDownList
+        TabOrder = 1
+      end
+      object LblSpeedCap: TLabel
+        Left = 340
+        Top = 414
+        Width = 70
+        Height = 26
+        Caption = '语速'
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object LblSpeedVal: TLabel
+        Left = 460
+        Top = 414
+        Width = 80
+        Height = 26
+        Alignment = taRightJustify
+        AutoSize = False
+        Caption = '1.00x'
+        Font.Color = clNavy
+        ParentFont = False
+      end
+      object TrkSpeed: TTrackBar
+        Left = 340
+        Top = 446
+        Width = 200
+        Height = 38
+        Min = 50
+        Max = 200
+        Position = 100
+        Frequency = 25
+        TabOrder = 2
+        OnChange = TrkSpeedChange
+      end
+      object ChkContinue: TCheckBox
+        Left = 20
+        Top = 494
+        Width = 420
+        Height = 26
+        Caption = '单条失败后继续处理后续文本'
+        Checked = True
+        State = cbChecked
+        TabOrder = 3
+      end
+      object BtnStart: TButton
+        Left = 20
+        Top = 534
+        Width = 180
+        Height = 46
+        Caption = '开始批量合成'
+        Default = True
+        TabOrder = 4
+        OnClick = BtnStartClick
+      end
+      object BtnStop: TButton
+        Left = 210
+        Top = 534
+        Width = 130
+        Height = 46
+        Caption = '停止'
+        Enabled = False
+        TabOrder = 5
+        OnClick = BtnStopClick
+      end
+      object BtnPlayLast: TButton
+        Left = 350
+        Top = 534
+        Width = 190
+        Height = 46
+        Caption = '播放最后一条'
+        TabOrder = 6
+        OnClick = BtnPlayLastClick
+      end
+      object BtnFolder: TButton
+        Left = 20
+        Top = 592
+        Width = 180
+        Height = 42
+        Caption = '打开输出目录'
+        TabOrder = 7
+        OnClick = BtnFolderClick
+      end
+      object ProgressBusy: TProgressBar
+        Left = 20
+        Top = 652
+        Width = 520
+        Height = 16
+        TabOrder = 8
+      end
+      object LblProgress: TLabel
+        Left = 20
+        Top = 674
+        Width = 520
+        Height = 24
+        AutoSize = False
+        Caption = '0/0 条完成'
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        ParentFont = False
+        Layout = tlCenter
+      end
+      object LblStatus: TLabel
+        Left = 20
+        Top = 700
+        Width = 520
+        Height = 26
+        AutoSize = False
+        Caption = '正在准备服务...'
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        ParentFont = False
+        Layout = tlCenter
+      end
+    end
+    object PnlRight: TPanel
+      Left = 560
+      Top = 0
+      Width = 720
+      Height = 730
+      Align = alClient
+      BevelOuter = bvLowered
+      TabOrder = 1
+      object LblQueueCap: TLabel
+        Left = 20
+        Top = 14
+        Width = 300
+        Height = 26
+        Caption = '3. 任务队列与状态'
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object LstQueue: TListBox
+        Left = 20
+        Top = 44
+        Width = 680
+        Height = 250
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        ParentFont = False
+        TabOrder = 0
+      end
+      object LblBatchLogCap: TLabel
+        Left = 20
+        Top = 304
+        Width = 300
+        Height = 26
+        Caption = '4. 批量合成日志'
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object MemoBatchLog: TMemo
+        Left = 20
+        Top = 334
+        Width = 680
+        Height = 378
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        ParentFont = False
+        ReadOnly = True
+        ScrollBars = ssAutoVertical
+        TabOrder = 1
+        WordWrap = True
+      end
+    end
+  end
+  object TimerPoll: TTimer
+    Enabled = False
+    Interval = 250
+    OnTimer = TimerPollTimer
+    Left = 1080
+    Top = 30
+  end
+end

@@ -1,0 +1,210 @@
+object ZTTSDiagForm: TZTTSDiagForm
+  Left = 180
+  Top = 80
+  Width = 1280
+  Height = 860
+  Constraints.MinHeight = 780
+  Constraints.MinWidth = 1160
+  BorderStyle = bsSingle
+  Caption = 'zTTS-VoxCPM2 Service Diagnostics - LCL'
+  ClientHeight = 860
+  ClientWidth = 1280
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnShow = FormShow
+  TextHeight = 24
+  object PnlHeader: TPanel
+    Left = 0
+    Top = 0
+    Width = 1280
+    Height = 130
+    Align = alTop
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object LblTitle: TLabel
+      Left = 20
+      Top = 10
+      Width = 940
+      Height = 36
+      Caption = 'zTTS-VoxCPM2 服务诊断台 / Service Diagnostics'
+      Font.Color = clNavy
+      Font.Height = -24
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object LblBadge: TLabel
+      Left = 960
+      Top = 16
+      Width = 300
+      Height = 26
+      Alignment = taRightJustify
+      AutoSize = False
+      Caption = 'LingoFuse TTS · engine voxcpm2'
+      Font.Color = clGray
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+    object LblPurpose: TLabel
+      Left = 20
+      Top = 54
+      Width = 1240
+      Height = 64
+      AutoSize = False
+      Caption = '用途：对 zTTS-VoxCPM2 的 LingoFuse 服务做 8 项端到端自检。点击路径：1. 点击 [运行全部自检]；2. 查看左侧逐项 PASS/FAIL；3. 右侧查看服务信息；4. 可点击 [Ping 服务] 单独探测。命令行 --auto 自动执行 8 项检查并输出结果、日志和截图。'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+  end
+  object PnlMain: TPanel
+    Left = 0
+    Top = 130
+    Width = 1280
+    Height = 730
+    Align = alClient
+    BevelOuter = bvNone
+    TabOrder = 1
+    object PnlLeft: TPanel
+      Left = 0
+      Top = 0
+      Width = 640
+      Height = 730
+      Align = alLeft
+      BevelOuter = bvLowered
+      TabOrder = 0
+      object LblChecksCap: TLabel
+        Left = 20
+        Top = 14
+        Width = 360
+        Height = 26
+        Caption = '1. 自检项目（8 项）'
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object MemoChecks: TMemo
+        Left = 20
+        Top = 44
+        Width = 600
+        Height = 370
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        ParentFont = False
+        ReadOnly = True
+        ScrollBars = ssAutoVertical
+        TabOrder = 0
+        WordWrap = True
+      end
+      object ProgressBusy: TProgressBar
+        Left = 20
+        Top = 426
+        Width = 600
+        Height = 16
+        TabOrder = 1
+      end
+      object BtnRunChecks: TButton
+        Left = 20
+        Top = 456
+        Width = 200
+        Height = 48
+        Caption = '运行全部自检'
+        Default = True
+        TabOrder = 2
+        OnClick = BtnRunChecksClick
+      end
+      object BtnPing: TButton
+        Left = 230
+        Top = 456
+        Width = 130
+        Height = 48
+        Caption = 'Ping 服务'
+        TabOrder = 3
+        OnClick = BtnPingClick
+      end
+      object BtnCopy: TButton
+        Left = 370
+        Top = 456
+        Width = 250
+        Height = 48
+        Caption = '复制诊断摘要'
+        TabOrder = 4
+        OnClick = BtnCopyClick
+      end
+      object BtnFolder: TButton
+        Left = 20
+        Top = 518
+        Width = 200
+        Height = 44
+        Caption = '打开服务目录'
+        TabOrder = 5
+        OnClick = BtnFolderClick
+      end
+      object LblStatus: TLabel
+        Left = 20
+        Top = 578
+        Width = 600
+        Height = 74
+        AutoSize = False
+        Caption = '准备就绪：点击 [运行全部自检]。'
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        ParentFont = False
+        WordWrap = True
+      end
+    end
+    object PnlRight: TPanel
+      Left = 640
+      Top = 0
+      Width = 640
+      Height = 730
+      Align = alClient
+      BevelOuter = bvLowered
+      TabOrder = 1
+      object LblServiceCap: TLabel
+        Left = 20
+        Top = 14
+        Width = 300
+        Height = 26
+        Caption = '2. 服务信息'
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object MemoService: TMemo
+        Left = 20
+        Top = 44
+        Width = 600
+        Height = 666
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        ParentFont = False
+        ReadOnly = True
+        ScrollBars = ssAutoVertical
+        TabOrder = 0
+        WordWrap = True
+      end
+    end
+  end
+  object TimerPoll: TTimer
+    Enabled = False
+    Interval = 250
+    OnTimer = TimerPollTimer
+    Left = 1080
+    Top = 30
+  end
+end

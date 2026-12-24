@@ -1,6 +1,6 @@
 # Demos Overview (1520)
 
-This repository ships one runnable demo, the Pascal CLI self-test `1520`. It synthesizes speech through LingoFuse App `TTS` (endpoint `ipc:tts`) and exercises the shipped Pascal client units end to end.
+This repository ships one Pascal CLI self-test `1520`. It synthesizes speech through LingoFuse App `TTS` (endpoint `ipc:tts`), plus five Lazarus + FPC (LCL) desktop GUI demos in the 1600 series; all programs exercise the shipped Pascal client units end to end through LingoFuse App `TTS` (endpoint `ipc:tts`).
 
 ## Architecture
 
@@ -29,6 +29,6 @@ $env:TTS_LF_PYTHON = '<Python310+>\python.exe'
 - Verified: `RESULT: 10/10 PASS`, exit 0. Exact timings are recorded in `source-data/demo/_1520_ZTTS_VoxCPM2_CLI_result.json` and `_run.log`.
 - Detailed guide: `demos/pascal/README.md`.
 
-## Evidence instead of screenshots
+## Evidence
 
-No browser or GUI is involved, so no screenshot is committed. The real-run evidence is the result JSON, the run log and the synthesized WAV under `source-data/demo/`.
+The CLI evidence is the result JSON, run log and synthesized WAV under `source-data/demo/`. Each GUI demo also supports `--auto --shot`, which writes `_result.json`, `_run.log` into `demos/pascal/Binary/` and a real window screenshot `_screen.png` into its project folder. See `demos/pascal/README.md` for click paths and `demos/pascal/LEDGER.md` for ids.

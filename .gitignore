@@ -45,3 +45,6 @@ tts_service_std*.log
 !source-data/delphi_compile/*.log
 # ---- vendor upstream doc with wide markdown tables; excluded so repo docs pass Z layout check (Python code tracked) ----
 vendor/lingofuse/Bridge_User_Guide.md
+
+# ---- Lazarus GUI runtime capture (regenerate with --shot) ----
+_screen.png

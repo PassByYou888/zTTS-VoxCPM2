@@ -1,14 +1,12 @@
 # ===========================================================================
 # zTTS-VoxCPM2 Pascal demo build script (Pascal Make / pmmake)
 #
-#   pmmake demos\pascal\pmmake.pms
+#   pmmake demos\pascal\pmmake.pms --dry-run
 #   pmmake demos\pascal\pmmake.pms --build --mode=Release
 #
-# Discovers every Pascal CLI demo (.lpr) under this folder, generates or
-# corrects the matching .lpi project beside it, and builds through lazbuild.
-# All paths are relative to this script's folder, so the repository stays
-# relocatable.  The Z core Pascal units and the LingoFuse native runtime are
-# external prerequisites documented in docs\BUILD_AND_RUN.md.
+# Discovers every Pascal demo (.lpr) under this folder: CLI projects stay
+# console, projects with a paired .lfm become LCL GUI applications.  All
+# paths are relative to this script's folder.
 # ===========================================================================
 
 defaults begin
@@ -26,8 +24,8 @@ discover '.' begin
   kinds    = lpi;
   missing  = generate;
   existing = correct;
-  kind     = console;
-  unitpath = '..\..\clients\pascal';
+  kind     = auto;
+  unitpath = '..\..\clients\pascal', 'common';
   output   = 'Binary';
   intdir   = '..\..\..\Temp\dcu\${project}';
 end
