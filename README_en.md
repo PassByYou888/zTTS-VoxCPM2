@@ -99,14 +99,14 @@ $env:TTS_LF_PYTHON = '<Python310+>\python.exe'
 
 Besides the CLI self-test, this repository ships eight Lazarus + FPC (LCL) native Windows GUI demos under the **VoxCPM2 Cinema** theme, all using the same LingoFuse `TTS` / `ipc:tts` endpoint:
 
-- `_1620_ZTTS_VoxCPM2_Studio` (Cinema Narration Desk / 电影旁白台): Single-sentence voice workbench
-- `_1621_ZTTS_VoxCPM2_Presets` (Trailer Cards / 预告片场景卡): Scene preset deck
-- `_1622_ZTTS_VoxCPM2_Batch` (Feature Queue / 长片旁白队列): Batch reading queue
-- `_1623_ZTTS_VoxCPM2_Voices` (Narrator Roster / 旁白演员库): Voice audition room
-- `_1624_ZTTS_VoxCPM2_Diag` (Projection Monitor / 放映机监控台): Engine health station
-- `_1652_ZTTS_VoxCPM2_Story` (Feature Timeline / 长片分镜时间线): Storyboard sequencer
-- `_1653_ZTTS_VoxCPM2_Teleprompter` (Cinema Prompter / 电影提词器): Cue prompter
-- `_1654_ZTTS_VoxCPM2_ScriptMaker` (Trailer Writer / 预告片文案台): Script builder
+- `_1620_ZTTS_VoxCPM2_Studio` (Cinema Narration Desk): Single-sentence voice workbench
+- `_1621_ZTTS_VoxCPM2_Presets` (Trailer Cards): Scene preset deck
+- `_1622_ZTTS_VoxCPM2_Batch` (Feature Queue): Batch reading queue
+- `_1623_ZTTS_VoxCPM2_Voices` (Narrator Roster): Voice audition room
+- `_1624_ZTTS_VoxCPM2_Diag` (Projection Monitor): Engine health station
+- `_1652_ZTTS_VoxCPM2_Story` (Feature Timeline): Storyboard sequencer
+- `_1653_ZTTS_VoxCPM2_Teleprompter` (Cinema Prompter): Cue prompter
+- `_1654_ZTTS_VoxCPM2_ScriptMaker` (Trailer Writer): Script builder
 
 Every form is a real `.lfm` design file paired with `.pas` event/business code (no batch creation of standard controls in code), body text >= 12pt, and purpose plus click path are printed at the top of each window. Each program supports `--auto` and `--shot`. See `demos/pascal/README.md` for click paths, run/build commands and `demos/pascal/LEDGER.md` for the id ledger.
 
