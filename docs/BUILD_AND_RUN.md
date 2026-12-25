@@ -1,5 +1,8 @@
 # Build and Run (zTTS-VoxCPM2)
 
+> **Z core units are bundled**: the complete Z core Pascal source copy ships in `demos\pascal\zcore`; `-ZCoreDir` / `Z_CORE_DIR` defaults to that folder, so no external Z core path is required.
+
+
 This page covers preparing a machine, downloading models, installing the worker, running the service and building/verifying the Pascal CLI demo. See `docs/DEPENDENCIES.md` for dependency details, `docs/MODELS.md` for model details and `docs/DEMOS.md` for the demo.
 
 ## Verified environment (L1 runtime)

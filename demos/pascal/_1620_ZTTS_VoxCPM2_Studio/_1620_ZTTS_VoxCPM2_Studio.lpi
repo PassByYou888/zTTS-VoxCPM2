@@ -20,7 +20,7 @@
                     </Target>
                     <SearchPaths>
                         <IncludeFiles Value="$(ProjOutDir)"/>
-                        <OtherUnitFiles Value="..\..\..\clients\pascal;..\common"/>
+                        <OtherUnitFiles Value="..\..\..\clients\pascal;..\common;..\zcore"/>
                         <UnitOutputDirectory Value="..\..\..\Temp\dcu\_1620_ZTTS_VoxCPM2_Studio"/>
                     </SearchPaths>
                     <CodeGeneration>
@@ -50,7 +50,7 @@
                     </Target>
                     <SearchPaths>
                         <IncludeFiles Value="$(ProjOutDir)"/>
-                        <OtherUnitFiles Value="..\..\..\clients\pascal;..\common"/>
+                        <OtherUnitFiles Value="..\..\..\clients\pascal;..\common;..\zcore"/>
                         <UnitOutputDirectory Value="..\..\..\Temp\dcu\_1620_ZTTS_VoxCPM2_Studio"/>
                     </SearchPaths>
                     <CodeGeneration>
@@ -102,7 +102,7 @@
         </Target>
         <SearchPaths>
             <IncludeFiles Value="$(ProjOutDir)"/>
-            <OtherUnitFiles Value="..\..\..\clients\pascal;..\common"/>
+            <OtherUnitFiles Value="..\..\..\clients\pascal;..\common;..\zcore"/>
             <UnitOutputDirectory Value="..\..\..\Temp\dcu\_1620_ZTTS_VoxCPM2_Studio"/>
         </SearchPaths>
         <CodeGeneration>

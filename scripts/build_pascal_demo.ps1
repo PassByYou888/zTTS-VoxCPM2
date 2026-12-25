@@ -15,16 +15,8 @@ param(
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $parent = Split-Path -Parent $root
-if (-not $ZCoreDir) {
-    foreach ($c in @($parent, (Join-Path $parent 'rootlink'), (Join-Path $root '..\rootlink'))) {
-        if ($c -and (Test-Path -LiteralPath (Join-Path $c 'Z.Core.pas'))) { $ZCoreDir = $c; break }
-    }
-}
-if (-not $LingoFusePascalDir) {
-    foreach ($c in @((Join-Path $parent 'LingoFuse\pascal'), (Join-Path $parent 'rootlink\LingoFuse\pascal'))) {
-        if ($c -and (Test-Path -LiteralPath (Join-Path $c 'lingofuse_import.pas'))) { $LingoFusePascalDir = $c; break }
-    }
-}
+if (-not $ZCoreDir) { $ZCoreDir = Join-Path $root 'demos\pascal\zcore' }
+if (-not $LingoFusePascalDir) { $LingoFusePascalDir = Join-Path $root 'clients\pascal' }
 if (-not $ZCoreDir) { throw 'Z core Pascal units not found; pass -ZCoreDir <dir containing Z.Core.pas> or set Z_CORE_DIR' }
 if (-not $LingoFusePascalDir) { throw 'LingoFuse Pascal bindings not found; pass -LingoFusePascalDir <dir containing lingofuse_import.pas> or set LINGOFUSE_PASCAL_DIR' }
 if (-not (Test-Path -LiteralPath $Fpc)) {
