@@ -1,5 +1,9 @@
 # zTTS-VoxCPM2 — VoxCPM2 (OpenBMB, tokenizer-free end-to-end TTS) single-backend TTS service over LingoFuse
 
+> **Z-series open-source navigation**: this project is part of the Z-series open-source ecosystem. Project entry [zpascal.net/capabilities.html?cat=voice](https://zpascal.net/capabilities.html?cat=voice) · Capability and download overview [zpascal.net](https://zpascal.net/) · Desktop workbench [Z-Studio](https://zpascal.net/zstudio.html) · GitHub [@PassByYou888](https://github.com/PassByYou888) · Feedback [Issues](https://github.com/PassByYou888/zTTS-VoxCPM2/issues)
+
+> Chinese version: [README.md](README.md) | English version: [README_en.md](README_en.md)
+
 `zTTS-VoxCPM2` is the fifth project in the zTTS series — the stand-alone, single-backend project for **VoxCPM2 (OpenBMB, tokenizer-free end-to-end TTS)** (Apache-2.0), exposed through the same LingoFuse contract as every other zTTS project: App `TTS`, endpoint `ipc:tts`, protocol version 1, eight JSON APIs.
 
 It was split out of the multi-engine `TTS-LF` bundle so that one backend = one repository: one engine source tree, one worker virtual environment, one model set, one downloader, and one native client. The original `TTS-LF` repository is unchanged; this project is the stripped-out single-backend form.
@@ -94,7 +98,6 @@ $env:TTS_LF_PYTHON = '<Python310+>\python.exe'
 - One backend only (`voxcpm2`); other TTS backends are separate zTTS repositories.
 - Model weights, virtual environments and the LingoFuse native DLLs are not stored in Git.
 
-
 ## Lazarus GUI demos (8, distinct showcase themes)
 
 Besides the CLI self-test, this repository ships eight Lazarus + FPC (LCL) native Windows GUI demos under the **VoxCPM2 Cinema** theme, all using the same LingoFuse `TTS` / `ipc:tts` endpoint:
@@ -120,7 +123,6 @@ Own code and documentation: Apache-2.0 (`LICENSE`). Engine source keeps its own 
 - ModelScope models: https://www.modelscope.cn/models/PassByYou888/tts-lf-voxcpm2
 - Multi-engine bundle (unchanged): https://github.com/PassByYou888/TTS-LF (mirror: https://gitee.com/passbyyou888/TTS-LF)
 - Repository: https://github.com/PassByYou888/zTTS-VoxCPM2 (mirror: https://gitee.com/passbyyou888/zTTS-VoxCPM2)
-
 
 ---
 
