@@ -1,6 +1,6 @@
 # zTTS-VoxCPM2（zTTS 系列（8 个单引擎仓）） 可用大模型（ModelScope PassByYou888）
 
-> 仓库：https://github.com/PassByYou888/zTTS-VoxCPM2 ｜ 更新：2026-12-25 ｜ 适用模型：3 个
+> 仓库：https://github.com/PassByYou888/zTTS-VoxCPM2 ｜ 更新：2026-12-26 ｜ 适用模型：4 个
 >
 > 本文件由 Z 系通用大模型库存档同一数据源（zmodels.json）生成。网站存档：https://zpascal.net/models.html ｜ ModelScope 总档案：https://www.modelscope.cn/datasets/PassByYou888/z-model-library-archive
 
@@ -15,6 +15,7 @@
 - `moss-tts-nano-100m` — 文字转语音（224.4 MiB）
 - `vibevoice-1.5b` — 文字转语音（5.04 GiB）
 - `moss-ttsd-v0.5` — 文字转语音（5.82 GiB）
+- `step-audio-tts-3b` — 文字转语音（8.63 GiB）
 
 ## 模型清单与在本项目中的作用
 
@@ -50,6 +51,17 @@
 - 许可：Apache-2.0（可商用）
 - 下载：`modelscope download --model PassByYou888/moss-ttsd-v0.5 --local_dir ./models/moss-ttsd-v0.5`
 - 单模型存档：https://www.modelscope.cn/models/PassByYou888/moss-ttsd-v0.5 ｜ 模型仓 ARCHIVE.md ｜ 总档案 models/moss-ttsd-v0.5.md
+
+### 4. Step-Audio-TTS-3B 多语情感 TTS（含 RAP/哼唱）
+
+- ModelScope 仓库：[PassByYou888/step-audio-tts-3b](https://www.modelscope.cn/models/PassByYou888/step-audio-tts-3b)
+- 在本项目的作用：单引擎 TTS 新引擎候选（需接入适配）
+- 模型作用（通用）：阶跃星辰 3B 专用语音合成模型（约 8.63 GiB）：双码本 LLM-Chat 范式，支持多语言、情感与风格控制、RAP 与哼唱，内含 CosyVoice-300M 声码器等组件；属于 TTS 专用模型而非通用对话大模型。
+- 任务类型 / 批次：文字转语音（Text-to-Speech） · 第 5 批 · 22 个文件 · 8.63 GiB
+- 原始发源地（上游）：stepfun-ai/Step-Audio-TTS-3B（ModelScope 上游官方 / 镜像仓） — https://www.modelscope.cn/models/stepfun-ai/Step-Audio-TTS-3B
+- 许可：Apache-2.0（可商用）
+- 下载：`modelscope download --model PassByYou888/step-audio-tts-3b --local_dir ./models/step-audio-tts-3b`
+- 单模型存档：https://www.modelscope.cn/models/PassByYou888/step-audio-tts-3b ｜ 模型仓 ARCHIVE.md ｜ 总档案 models/step-audio-tts-3b.md
 
 ## 相关链接
 
